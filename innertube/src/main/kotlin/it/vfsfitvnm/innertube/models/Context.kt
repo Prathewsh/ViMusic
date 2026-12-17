@@ -42,5 +42,18 @@ data class Context(
                 osVersion = "26.5.23O471"
             )
         )
+
+        internal val PlaybackFallback = Context(
+            client = Client(
+                clientName = "IOS_PRODUCER",
+                clientVersion = "0.147.945",
+                platform = "MOBILE",
+                userAgent = "com.google.ios.youtubeproducer/0.147.945 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)",
+                deviceMake = "Apple",
+                deviceModel = "iPhone16,2",
+                osName = "iPhone",
+                osVersion = "18.3.2.22D82"
+            )
+        )
     }
 }

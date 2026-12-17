@@ -765,11 +765,12 @@ class PlayerService : InvincibleService(), Player.Listener, PlaybackStatsListene
                         val urlResult = runBlocking(Dispatchers.IO) {
                             Innertube.player(PlayerBody(videoId = videoId))
                         }?.mapCatching { body ->
-                            if (body.videoDetails?.videoId != videoId) {
+                            val status = body.playabilityStatus?.status
+                            if (status == "OK" && body.videoDetails?.videoId != videoId) {
                                 throw VideoIdMismatchException()
                             }
 
-                            when (val status = body.playabilityStatus?.status) {
+                            when (status) {
                                 "OK" -> body.streamingData?.highestQualityFormat?.let { format ->
                                     val mediaItem = runBlocking(Dispatchers.Main) {
                                         player.findNextMediaItemById(videoId)
@@ -806,8 +807,8 @@ class PlayerService : InvincibleService(), Player.Listener, PlaybackStatsListene
                                     format.url
                                 } ?: throw PlayableFormatNotFoundException()
 
-                                "UNPLAYABLE" -> throw UnplayableException()
-                                "LOGIN_REQUIRED" -> throw LoginRequiredException()
+                                "UNPLAYABLE", "ERROR" -> throw UnplayableException()
+                                "LOGIN_REQUIRED", "AGE_CHECK_REQUIRED" -> throw LoginRequiredException()
                                 else -> throw PlaybackException(
                                     status,
                                     null,
