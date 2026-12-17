@@ -4,7 +4,7 @@
     <p>An Android application for streaming music from YouTube Music</p>
 </div>
 
-This project is based on [ViMusic](https://github.com/vfsfitvnm/ViMusic), originally created by vfsfitvnm. Thanks to vfsfitvnm and the ViMusic contributors for their work.
+This fork is based on [ViMusic](https://github.com/vfsfitvnm/ViMusic), originally created by vfsfitvnm. Thanks to vfsfitvnm and the ViMusic contributors for their work.
 
 ---
 
@@ -95,20 +95,22 @@ Search, recommendations, and audio streams depend on YouTube Music. If Quick Pic
 
 These changes are relative to [upstream ViMusic commit `6e83b8b`](https://github.com/vfsfitvnm/ViMusic/commit/6e83b8b).
 
-| Area | What changed | Source files |
-| --- | --- | --- |
-| Playback | Replaced the playback client rejected by YouTube Music and selected audio formats that have a stream URL. | [Player.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/requests/Player.kt), [Context.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/Context.kt), [PlayerBody.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/bodies/PlayerBody.kt), [PlayerResponse.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/PlayerResponse.kt) |
-| Quick Picks | Finds the Related tab by name, falls back to song search, and offers Retry when neither request returns results. | [QuickPicks.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/ui/screens/home/QuickPicks.kt), [RelatedPage.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/requests/RelatedPage.kt) |
-| Search | Clears stale suggestions when the query changes and hides history when the pause setting is enabled. | [OnlineSearch.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/ui/screens/search/OnlineSearch.kt) |
-| Player colors | Cancels older artwork color calculations when new artwork arrives. | [MainActivity.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/MainActivity.kt) |
+| Area          | What changed                                                                                                     | Source files                                                                                                                                                                                                                                                                                                                                                      |
+| ------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Playback      | Replaced the playback client rejected by YouTube Music and selected audio formats that have a stream URL.        | [Player.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/requests/Player.kt), [Context.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/Context.kt), [PlayerBody.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/bodies/PlayerBody.kt), [PlayerResponse.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/PlayerResponse.kt) |
+| Quick Picks   | Finds the Related tab by name, falls back to song search, and offers Retry when neither request returns results. | [QuickPicks.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/ui/screens/home/QuickPicks.kt), [RelatedPage.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/requests/RelatedPage.kt)                                                                                                                                                                               |
+| Search        | Clears stale suggestions when the query changes and hides history when the pause setting is enabled.             | [OnlineSearch.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/ui/screens/search/OnlineSearch.kt)                                                                                                                                                                                                                                                                     |
+| Player colors | Cancels older artwork color calculations when new artwork arrives.                                               | [MainActivity.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/MainActivity.kt)                                                                                                                                                                                                                                                                                       |
 
 ## Acknowledgments
+
 - [**YouTube-Internal-Clients**](https://github.com/zerodytrash/YouTube-Internal-Clients): A python script that discovers hidden YouTube API clients. Just a research project.
 - [**ionicons**](https://github.com/ionic-team/ionicons): Premium hand-crafted icons built by Ionic, for Ionic apps and web apps everywhere.
 
 <a href="https://www.flaticon.com/authors/ilham-fitrotul-hayat" title="music icons">App icon based on icon created by Ilham Fitrotul Hayat - Flaticon</a>
 
 ## Disclaimer
+
 This project and its contents are not affiliated with, funded, authorized, endorsed by, or in any way associated with YouTube, Google LLC or any of its affiliates and subsidiaries.
 
 Any trademark, service mark, trade name, or other intellectual property rights used in this project are owned by the respective owners.
