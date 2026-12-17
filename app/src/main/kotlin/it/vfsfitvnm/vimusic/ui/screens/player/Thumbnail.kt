@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -22,7 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
@@ -57,9 +58,9 @@ fun Thumbnail(
     val binder = LocalPlayerServiceBinder.current
     val player = binder?.player ?: return
 
-    val (thumbnailSizeDp, thumbnailSizePx) = Dimensions.thumbnails.player.song.let {
-        it to (it - 64.dp).px
-    }
+    val thumbnailSizeDp = Dimensions.thumbnails.player.song
+    val thumbnailSizePx = thumbnailSizeDp.px
+    val (colorPalette, _, thumbnailShape) = LocalAppearance.current
 
     var nullableWindow by remember {
         mutableStateOf(player.currentWindow)
@@ -121,8 +122,9 @@ fun Thumbnail(
         Box(
             modifier = modifier
                 .aspectRatio(1f)
-                .clip(LocalAppearance.current.thumbnailShape)
                 .size(thumbnailSizeDp)
+                .shadow(12.dp, thumbnailShape, clip = true)
+                .background(colorPalette.background2)
         ) {
             AsyncImage(
                 model = currentWindow.mediaItem.mediaMetadata.artworkUri.thumbnail(thumbnailSizePx),

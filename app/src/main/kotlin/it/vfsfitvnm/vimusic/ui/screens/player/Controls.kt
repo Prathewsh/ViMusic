@@ -30,6 +30,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -88,33 +91,38 @@ fun Controls(
     val playPauseRoundness by shouldBePlayingTransition.animateDp(
         transitionSpec = { tween(durationMillis = 100, easing = LinearEasing) },
         label = "playPauseRoundness",
-        targetValueByState = { if (it) 32.dp else 16.dp }
+        targetValueByState = { if (it) 26.dp else 36.dp }
     )
 
     Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 32.dp)
+            .padding(horizontal = 24.dp)
     ) {
         Spacer(
             modifier = Modifier
-                .weight(1f)
+                .weight(0.5f)
         )
 
         BasicText(
             text = title ?: "",
-            style = typography.l.bold,
+            style = typography.xxl.bold,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth()
         )
 
-        BasicText(
-            text = artist ?: "",
-            style = typography.s.semiBold.secondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        artist?.let {
+            BasicText(
+                text = it,
+                style = typography.s.semiBold.secondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 6.dp)
+            )
+        }
 
         Spacer(
             modifier = Modifier
@@ -140,7 +148,9 @@ fun Controls(
                 scrubbingPosition = null
             },
             color = colorPalette.text,
-            backgroundColor = colorPalette.background2,
+            backgroundColor = colorPalette.text.copy(alpha = 0.18f),
+            barHeight = 4.dp,
+            scrubberRadius = 5.dp,
             shape = RoundedCornerShape(8.dp)
         )
 
@@ -157,7 +167,7 @@ fun Controls(
         ) {
             BasicText(
                 text = formatAsDuration(scrubbingPosition ?: position),
-                style = typography.xxs.semiBold,
+                style = typography.xxs.semiBold.secondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -165,7 +175,7 @@ fun Controls(
             if (duration != C.TIME_UNSET) {
                 BasicText(
                     text = formatAsDuration(duration),
-                    style = typography.xxs.semiBold,
+                    style = typography.xxs.semiBold.secondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -203,7 +213,11 @@ fun Controls(
                 },
                 modifier = Modifier
                     .weight(1f)
-                    .size(24.dp)
+                    .size(48.dp)
+                    .padding(12.dp)
+                    .semantics {
+                        contentDescription = if (likedAt == null) "Like" else "Remove like"
+                    }
             )
 
             IconButton(
@@ -212,18 +226,20 @@ fun Controls(
                 onClick = binder.player::forceSeekToPrevious,
                 modifier = Modifier
                     .weight(1f)
-                    .size(24.dp)
+                    .size(48.dp)
+                    .padding(10.dp)
+                    .semantics { contentDescription = "Previous track" }
             )
 
             Spacer(
                 modifier = Modifier
-                    .width(8.dp)
+                    .width(4.dp)
             )
 
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(playPauseRoundness))
-                    .clickable {
+                    .clickable(role = Role.Button) {
                         if (shouldBePlaying) {
                             binder.player.pause()
                         } else {
@@ -233,22 +249,23 @@ fun Controls(
                             binder.player.play()
                         }
                     }
-                    .background(colorPalette.background2)
-                    .size(64.dp)
+                    .semantics { contentDescription = if (shouldBePlaying) "Pause" else "Play" }
+                    .background(colorPalette.text)
+                    .size(70.dp)
             ) {
                 Image(
                     painter = painterResource(if (shouldBePlaying) R.drawable.pause else R.drawable.play),
                     contentDescription = null,
-                    colorFilter = ColorFilter.tint(colorPalette.text),
+                    colorFilter = ColorFilter.tint(colorPalette.background0),
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .size(28.dp)
+                        .size(30.dp)
                 )
             }
 
             Spacer(
                 modifier = Modifier
-                    .width(8.dp)
+                    .width(4.dp)
             )
 
             IconButton(
@@ -257,16 +274,22 @@ fun Controls(
                 onClick = binder.player::forceSeekToNext,
                 modifier = Modifier
                     .weight(1f)
-                    .size(24.dp)
+                    .size(48.dp)
+                    .padding(10.dp)
+                    .semantics { contentDescription = "Next track" }
             )
 
             IconButton(
                 icon = R.drawable.infinite,
-                color = if (trackLoopEnabled) colorPalette.text else colorPalette.textDisabled,
+                color = if (trackLoopEnabled) colorPalette.accent else colorPalette.textSecondary,
                 onClick = { trackLoopEnabled = !trackLoopEnabled },
                 modifier = Modifier
                     .weight(1f)
-                    .size(24.dp)
+                    .size(48.dp)
+                    .padding(12.dp)
+                    .semantics {
+                        contentDescription = if (trackLoopEnabled) "Disable track repeat" else "Repeat track"
+                    }
             )
         }
 

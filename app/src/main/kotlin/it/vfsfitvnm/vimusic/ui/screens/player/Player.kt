@@ -27,7 +27,9 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.neverEqualPolicy
 import androidx.compose.runtime.remember
@@ -38,6 +40,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -48,6 +52,7 @@ import androidx.media3.common.Player
 import coil.compose.AsyncImage
 import it.vfsfitvnm.innertube.models.NavigationEndpoint
 import it.vfsfitvnm.compose.routing.OnGlobalRoute
+import it.vfsfitvnm.vimusic.Database
 import it.vfsfitvnm.vimusic.LocalPlayerServiceBinder
 import it.vfsfitvnm.vimusic.R
 import it.vfsfitvnm.vimusic.service.PlayerService
@@ -112,6 +117,13 @@ fun Player(
     }
 
     val mediaItem = nullableMediaItem ?: return
+    val metadata = mediaItem.mediaMetadata
+    val artist = metadata.artist?.toString()?.trim()?.takeIf(String::isNotEmpty)
+        ?: metadata.albumArtist?.toString()?.trim()?.takeIf(String::isNotEmpty)
+        ?: key(mediaItem.mediaId) {
+            val song by remember { Database.song(mediaItem.mediaId) }.collectAsState(initial = null)
+            song?.artistsText?.trim()?.takeIf(String::isNotEmpty)
+        }
 
     val positionAndDuration by binder.player.positionAndDurationState()
 
@@ -183,12 +195,14 @@ fun Player(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    BasicText(
-                        text = mediaItem.mediaMetadata.artist?.toString() ?: "",
-                        style = typography.xs.semiBold.secondary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    artist?.let {
+                        BasicText(
+                            text = it,
+                            style = typography.xs.semiBold.secondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
 
                 Spacer(
@@ -251,7 +265,14 @@ fun Player(
         )
 
         val containerModifier = Modifier
-            .background(colorPalette.background1)
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    0f to lerp(colorPalette.background1, colorPalette.accent, 0.23f),
+                    0.65f to colorPalette.background1,
+                    1f to colorPalette.background0
+                )
+            )
             .padding(
                 windowInsets
                     .only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
@@ -274,7 +295,7 @@ fun Player(
             Controls(
                 mediaId = mediaItem.mediaId,
                 title = mediaItem.mediaMetadata.title?.toString(),
-                artist = mediaItem.mediaMetadata.artist?.toString(),
+                artist = artist,
                 shouldBePlaying = shouldBePlaying,
                 position = positionAndDuration.first,
                 duration = positionAndDuration.second,
@@ -311,16 +332,16 @@ fun Player(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = containerModifier
-                    .padding(top = 54.dp)
+                    .padding(top = 28.dp)
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .weight(1.25f)
+                        .weight(1.45f)
                 ) {
                     thumbnailContent(
                         modifier = Modifier
-                            .padding(horizontal = 32.dp, vertical = 8.dp)
+                            .padding(horizontal = 24.dp, vertical = 10.dp)
                     )
                 }
 
