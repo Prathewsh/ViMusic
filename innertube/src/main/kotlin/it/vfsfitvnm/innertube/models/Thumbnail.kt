@@ -19,3 +19,6 @@ data class Thumbnail(
         }
     }
 }
+
+internal fun List<Thumbnail>.largestThumbnail(): Thumbnail? =
+    maxByOrNull { (it.width ?: 0).toLong() * (it.height ?: 0) }

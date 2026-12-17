@@ -1,6 +1,7 @@
 package it.vfsfitvnm.innertube.utils
 
 import it.vfsfitvnm.innertube.Innertube
+import it.vfsfitvnm.innertube.models.largestThumbnail
 import it.vfsfitvnm.innertube.models.MusicResponsiveListItemRenderer
 import it.vfsfitvnm.innertube.models.NavigationEndpoint
 import it.vfsfitvnm.innertube.models.Runs
@@ -44,6 +45,6 @@ fun Innertube.SongItem.Companion.from(renderer: MusicResponsiveListItemRenderer)
             ?.musicThumbnailRenderer
             ?.thumbnail
             ?.thumbnails
-            ?.firstOrNull()
+            ?.largestThumbnail()
     ).takeIf { it.info?.endpoint?.videoId != null }
 }
