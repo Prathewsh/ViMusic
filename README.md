@@ -6,6 +6,19 @@
 
 This fork is based on [ViMusic](https://github.com/vfsfitvnm/ViMusic), originally created by [vfsfitvnm](https://github.com/vfsfitvnm). Thanks to vfsfitvnm and the ViMusic contributors for their work.
 
+## Changes in this version
+
+### December 17, 2026
+
+These changes are relative to [upstream ViMusic commit `6e83b8b`](https://github.com/vfsfitvnm/ViMusic/commit/6e83b8b).
+
+| Area          | What changed                                                                                                     | Source files                                                                                                                                                                                                                                                                                                                                                      |
+| ------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Playback      | Replaced the playback client rejected by YouTube Music and selected audio formats that have a stream URL.        | [Player.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/requests/Player.kt), [Context.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/Context.kt), [PlayerBody.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/bodies/PlayerBody.kt), [PlayerResponse.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/PlayerResponse.kt) |
+| Quick Picks   | Finds the Related tab by name, falls back to song search, and offers Retry when neither request returns results. | [QuickPicks.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/ui/screens/home/QuickPicks.kt), [RelatedPage.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/requests/RelatedPage.kt)                                                                                                                                                                               |
+| Search        | Clears stale suggestions when the query changes and hides history when the pause setting is enabled.             | [OnlineSearch.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/ui/screens/search/OnlineSearch.kt)                                                                                                                                                                                                                                                                     |
+| Player colors | Cancels older artwork color calculations when new artwork arrives.                                               | [MainActivity.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/MainActivity.kt)                                                                                                                                                                                                                                                                                       |
+
 ---
 
 <p align="center">
@@ -38,20 +51,6 @@ This fork is based on [ViMusic](https://github.com/vfsfitvnm/ViMusic), originall
 - Persistent queue
 - Open YouTube/YouTube Music links (`watch`, `playlist`, `channel`)
 - ...
-
-## Installation
-
-These links are for upstream ViMusic releases. To try the Quick Picks and playback fixes in this checkout, build the debug APK below.
-
-[<img src="https://github.com/machiav3lli/oandbackupx/blob/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png"
-    alt="Get it on GitHub"
-    height="80">](https://github.com/vfsfitvnm/ViMusic/releases/latest)
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png"
-     alt="Get it on IzzyOnDroid"
-     height="80">](https://apt.izzysoft.de/fdroid/index/apk/it.vfsfitvnm.vimusic)
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80">](https://f-droid.org/packages/it.vfsfitvnm.vimusic/)
 
 ## Build and run from source
 
@@ -88,19 +87,6 @@ The app appears as **Debug** in the launcher and can be installed alongside the 
 ## Playback
 
 Search, recommendations, and audio streams depend on YouTube Music. If Quick Picks cannot load recommendations, it tries song search and offers **Retry** if that request also fails. Some tracks require sign-in or have regional restrictions, so availability can vary.
-
-## Changes in this version
-
-### December 17, 2026
-
-These changes are relative to [upstream ViMusic commit `6e83b8b`](https://github.com/vfsfitvnm/ViMusic/commit/6e83b8b).
-
-| Area          | What changed                                                                                                     | Source files                                                                                                                                                                                                                                                                                                                                                      |
-| ------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Playback      | Replaced the playback client rejected by YouTube Music and selected audio formats that have a stream URL.        | [Player.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/requests/Player.kt), [Context.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/Context.kt), [PlayerBody.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/bodies/PlayerBody.kt), [PlayerResponse.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/models/PlayerResponse.kt) |
-| Quick Picks   | Finds the Related tab by name, falls back to song search, and offers Retry when neither request returns results. | [QuickPicks.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/ui/screens/home/QuickPicks.kt), [RelatedPage.kt](innertube/src/main/kotlin/it/vfsfitvnm/innertube/requests/RelatedPage.kt)                                                                                                                                                                               |
-| Search        | Clears stale suggestions when the query changes and hides history when the pause setting is enabled.             | [OnlineSearch.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/ui/screens/search/OnlineSearch.kt)                                                                                                                                                                                                                                                                     |
-| Player colors | Cancels older artwork color calculations when new artwork arrives.                                               | [MainActivity.kt](app/src/main/kotlin/it/vfsfitvnm/vimusic/MainActivity.kt)                                                                                                                                                                                                                                                                                       |
 
 ## Acknowledgments
 
