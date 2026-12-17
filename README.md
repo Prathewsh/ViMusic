@@ -4,7 +4,7 @@
     <p>An Android application for streaming music from YouTube Music</p>
 </div>
 
-This fork is based on [ViMusic](https://github.com/vfsfitvnm/ViMusic), originally created by [vfsfitvnm](https://github.com/vfsfitvnm). Thanks to vfsfitvnm and the ViMusic contributors for their work.
+This fork has all the latest fixes as of December 17, 2026 is based on [ViMusic](https://github.com/vfsfitvnm/ViMusic), originally created by [vfsfitvnm](https://github.com/vfsfitvnm). Thanks to vfsfitvnm and the ViMusic contributors for their work.
 
 ## Changes in this version
 
